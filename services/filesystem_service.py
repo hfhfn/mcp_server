@@ -42,7 +42,15 @@ class FileSystemMCPServer:
 
         @self.mcp.tool()
         def read_file(path: str) -> str:
-            """Read the complete contents of a file"""
+            """Read the complete contents of a UTF-8 text file.
+
+            The path is validated before the file is read:
+            - `~` is expanded, and relative paths are resolved from the
+              server's current working directory.
+            - The resolved path must be inside one of the server's
+              allowed directories. Paths outside the allowlist are
+              rejected with a PermissionError.
+            """
             valid_path = self._validate_path(path)
             return valid_path.read_text(encoding='utf-8')
 
